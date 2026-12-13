@@ -1,9 +1,8 @@
-# AI Pathfinding Simulator — UAS Kecerdasan Buatan (Kategori A: Intelligent Search)
+# UAS Kecerdasan Buatan Intelligent Search
 
 Aplikasi desktop (Python + Tkinter) untuk memvisualisasikan dan membandingkan pencarian jalur pada grid
 20 × 20 dengan **BFS**, **Dijkstra**, dan **A\*** (heuristik Manhattan), lengkap dengan rintangan dan medan berbiaya.
 
-Mahasiswa: Ahmad Fikri Murtado (NIM 241011401839) · Universitas Pamulang · Teknik Informatika
 
 ## 1. Dependensi
 - **Python 3.9 atau lebih baru.**
