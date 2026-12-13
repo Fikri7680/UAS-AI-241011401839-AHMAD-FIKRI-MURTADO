@@ -36,15 +36,36 @@ Folder `contoh_peta/` berisi 6 peta JSON siap pakai beserta hasil yang diharapka
 **Bandingkan semua**. Format berkas sama dengan hasil **Simpan peta**.
 
 ## 4. Basis pengetahuan
-Sistem ini pencarian (Intelligent Search), jadi pengetahuannya berupa ruang keadaan, biaya sel, heuristik, dan
-aturan validasi input. Ringkasan lengkap ada di **`BASIS_PENGETAHUAN.md`**.
+Sistem ini adalah sistem pencarian (Intelligent Search), jadi pengetahuannya berupa ruang keadaan,
+biaya sel, heuristik, dan aturan validasi input, bukan aturan JIKA-MAKA.
+Rincian lengkap ada di [`BASIS_PENGETAHUAN.md`](BASIS_PENGETAHUAN.md).
 
-| Jenis sel | Biaya masuk |
-|-----------|-------------|
-| Kosong | 1 |
-| Rumput | 3 |
-| Lumpur | 5 |
-| Rintangan | tidak dapat dilewati |
+**Ruang keadaan**
+- Keadaan: sel (baris, kolom) pada grid 20 × 20.
+- Keadaan awal: sel Start. Uji tujuan: sel sama dengan Goal.
+- Operator: pindah ke atas, bawah, kiri, atau kanan, dengan syarat sel tujuan di dalam grid dan bukan rintangan.
+- Biaya langkah: biaya sel yang dimasuki.
+
+**Fakta (data peta)**
+
+| Jenis sel | Kode | Biaya masuk |
+|-----------|------|-------------|
+| Kosong | 0 | 1 |
+| Rintangan | 1 | tidak dapat dilewati |
+| Rumput | 2 | 3 |
+| Lumpur | 3 | 5 |
+
+**Pengetahuan pengendali pencarian**
+- BFS: urutan kedalaman (antrean FIFO), langkah paling sedikit.
+- Dijkstra: g(n) = biaya dari Start, biaya total minimum.
+- A\*: f(n) = g(n) + h(n), dengan h(n) = jarak Manhattan × biaya langkah minimum (admissible dan konsisten).
+- Aturan seri: bila biaya sama, dipilih jalur dengan langkah lebih sedikit.
+
+**Aturan validasi input**
+1. Start dan Goal tidak boleh di rintangan dan tidak boleh di sel yang sama.
+2. Rintangan tidak boleh diletakkan di Start atau Goal.
+3. Kepadatan acak: tiap nilai 0–100% dan jumlahnya tidak lebih dari 100%.
+4. Bila tidak ada jalur, hasil dilaporkan "tidak ada jalur".
 
 ## 5. Fitur
 - Grid 20 × 20 dengan rintangan, medan berbiaya (rumput 3, lumpur 5), serta Start dan Goal yang dapat dipindah.
