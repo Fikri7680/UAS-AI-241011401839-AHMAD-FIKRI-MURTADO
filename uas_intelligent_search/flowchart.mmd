@@ -1,0 +1,21 @@
+flowchart TD
+ A[Mulai] --> B[Atur Grid, Start, Goal, Rintangan, dan Medan Berbiaya]
+ B --> V{Input valid?}
+ V -->|Tidak| X[Tampilkan pesan kesalahan]
+ V -->|Ya| C{Pilih Algoritma}
+ C -->|BFS| D[Antrean FIFO]
+ C -->|Dijkstra| E[Priority Queue berdasarkan g]
+ C -->|A*| F[Priority Queue berdasarkan f = g + h]
+ D --> G[Ambil node, catat urutan ekspansi]
+ E --> G
+ F --> G
+ G --> H{Node = Goal?}
+ H -->|Belum| N[Bangkitkan tetangga valid dengan biaya sel]
+ N --> Q{Antrean kosong?}
+ Q -->|Belum| G
+ Q -->|Ya| J[Tampilkan Tidak Ada Jalur]
+ H -->|Ya| I[Rekonstruksi Jalur dan hitung biaya]
+ I --> K[Animasikan urutan ekspansi, tampilkan jalur dan metrik]
+ J --> K
+ X --> L[Selesai]
+ K --> L

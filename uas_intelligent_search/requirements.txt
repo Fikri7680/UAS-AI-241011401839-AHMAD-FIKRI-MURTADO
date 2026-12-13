@@ -1,0 +1,4 @@
+# Dependensi AI Pathfinding Simulator
+# Python >= 3.9
+# Tkinter (bagian dari Python standar; Linux: sudo apt install python3-tk)
+# Tidak ada paket pihak ketiga, jadi tidak perlu menjalankan pip install.
